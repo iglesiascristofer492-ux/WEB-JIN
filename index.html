@@ -1,59 +1,25 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jin — Portafolio</title>
-<meta name="description" content="Jin — Desarrollador de plugins y configurador de networks de Minecraft. Elegí una sección para continuar.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head>
-<body class="gate-body">
+// ==========================================================
+// Landing gate: 3 opciones (Minecraft / Discord / Próximamente)
+// ==========================================================
+const toast = document.getElementById('gateToast');
+let toastTimer = null;
 
-<div class="gate">
-  <div class="gate__bg" aria-hidden="true">
-    <div class="hero__grid"></div>
-    <div class="hero__glow hero__glow--orange"></div>
-    <div class="hero__glow hero__glow--blue"></div>
-  </div>
+function showToast() {
+  toast.classList.add('is-visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('is-visible');
+  }, 2200);
+}
 
-  <div class="gate__inner">
-    <span class="sidebar__mark" style="width:56px;height:56px;font-size:1.6rem;margin:0 auto 1.4rem;">J</span>
-    <p class="eyebrow gate__eyebrow"><span class="eyebrow__bar"></span>BIENVENIDO/A</p>
-    <h1 class="gate__title">Jin</h1>
-    <p class="gate__subtitle">Elegí una sección para continuar</p>
-
-    <div class="gate__options">
-      <button class="gate__card" type="button" data-available="true" data-target="minecraft.html">
-        <span class="gate__card-icon">⛏</span>
-        <h2>Minecraft</h2>
-        <p>Portafolio de plugins y networks</p>
-        <span class="gate__card-cta">Entrar →</span>
-      </button>
-
-      <button class="gate__card" type="button" data-available="false">
-        <span class="gate__card-icon">◈</span>
-        <h2>Discord</h2>
-        <p>Bots y desarrollo para servidores de Discord</p>
-        <span class="gate__card-cta gate__card-cta--soon">Próximamente</span>
-      </button>
-
-      <button class="gate__card" type="button" data-available="false">
-        <span class="gate__card-icon">✦</span>
-        <h2>Próximamente</h2>
-        <p>Nueva sección en camino</p>
-        <span class="gate__card-cta gate__card-cta--soon">Próximamente</span>
-      </button>
-    </div>
-  </div>
-
-  <div class="gate__toast" id="gateToast" role="status" aria-live="polite">
-    Disponible próximamente
-  </div>
-</div>
-
-<script src="gate.js"></script>
-</body>
-</html>
+document.querySelectorAll('.gate__card').forEach((card) => {
+  card.addEventListener('click', () => {
+    const available = card.getAttribute('data-available') === 'true';
+    if (available) {
+      const target = card.getAttribute('data-target');
+      window.location.href = target;
+    } else {
+      showToast();
+    }
+  });
+});
