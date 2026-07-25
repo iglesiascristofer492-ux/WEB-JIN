@@ -3,57 +3,360 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jin — Portafolio</title>
-<meta name="description" content="Jin — Desarrollador de plugins y configurador de networks de Minecraft. Elegí una sección para continuar.">
+<title>Jin — Desarrollador de Plugins & Configurador de Networks de Minecraft</title>
+<meta name="description" content="Jin — Desarrollador de plugins y configurador de networks de Minecraft. Trabajo en CarribeanCraft, SpiderCraft, BloodSMP e ImaginityCraft.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body class="gate-body">
+<body>
 
-<div class="gate">
-  <div class="gate__bg" aria-hidden="true">
-    <div class="hero__grid"></div>
-    <div class="hero__glow hero__glow--orange"></div>
-    <div class="hero__glow hero__glow--blue"></div>
-  </div>
+<div class="layout">
 
-  <div class="gate__inner">
-    <span class="sidebar__mark" style="width:64px;height:64px;border-radius:14px;margin:0 auto 1.4rem;"><img src="assets/logo.png" alt="Jin"></span>
-    <p class="eyebrow gate__eyebrow"><span class="eyebrow__bar"></span>BIENVENIDO/A</p>
-    <h1 class="gate__title">Jin</h1>
-    <p class="gate__subtitle">Elegí una sección para continuar</p>
+  <!-- ============ SIDEBAR (desktop) / DRAWER (mobile) ============ -->
+  <aside class="sidebar" id="sidebar">
+    <a href="#inicio" class="sidebar__brand" data-link>
+      <span class="sidebar__mark"><img src="assets/logo.png" alt="Jin"></span>
+      <span class="sidebar__brand-text">
+        <span class="sidebar__name">Jin</span>
+        <span class="sidebar__role"><span class="sidebar__pulse"></span>Minecraft Developer</span>
+      </span>
+    </a>
 
-    <div class="gate__options">
-      <button class="gate__card" type="button" data-available="true" data-target="minecraft.html">
-        <span class="gate__card-icon">⛏</span>
-        <h2>Minecraft</h2>
-        <p>Portafolio de plugins y networks</p>
-        <span class="gate__card-cta">Entrar →</span>
-      </button>
+    <nav class="sidebar__nav">
+      <a href="#inicio" class="sidebar__link" data-link>
+        <span class="sidebar__link-icon">⌂</span> Inicio
+      </a>
+      <a href="#sobre-mi" class="sidebar__link" data-link>
+        <span class="sidebar__link-icon">◈</span> Sobre mí
+      </a>
+      <a href="#servicios" class="sidebar__link" data-link>
+        <span class="sidebar__link-icon">⚙</span> Servicios
+      </a>
+      <a href="#experiencia" class="sidebar__link" data-link>
+        <span class="sidebar__link-icon">▤</span> Experiencia
+      </a>
+      <a href="#precios" class="sidebar__link" data-link>
+        <span class="sidebar__link-icon">$</span> Precios
+      </a>
+      <a href="#legal" class="sidebar__link" data-link>
+        <span class="sidebar__link-icon">§</span> Legal
+      </a>
+    </nav>
 
-      <button class="gate__card" type="button" data-available="false">
-        <span class="gate__card-icon">◈</span>
-        <h2>Discord</h2>
-        <p>Bots y desarrollo para servidores de Discord</p>
-        <span class="gate__card-cta gate__card-cta--soon">Próximamente</span>
-      </button>
+    <div class="sidebar__footer">
+      <a href="#contacto" class="sidebar__cta" data-link>Hablemos <span>→</span></a>
+      <a href="index.html" class="sidebar__back">← Volver al inicio</a>
+    </div>
+  </aside>
 
-      <button class="gate__card" type="button" data-available="false">
-        <span class="gate__card-icon">✦</span>
-        <h2>Próximamente</h2>
-        <p>Nueva sección en camino</p>
-        <span class="gate__card-cta gate__card-cta--soon">Próximamente</span>
+  <div class="sidebar__scrim" id="sidebarScrim"></div>
+
+  <div class="page">
+
+    <!-- ============ MOBILE TOP BAR ============ -->
+    <div class="mobile-bar">
+      <a href="#inicio" class="mobile-bar__brand" data-link>
+        <span class="sidebar__mark"><img src="assets/logo.png" alt="Jin"></span>
+        <span>Jin</span>
+      </a>
+      <button class="mobile-bar__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
       </button>
     </div>
-  </div>
 
-  <div class="gate__toast" id="gateToast" role="status" aria-live="polite">
-    Disponible próximamente
+    <!-- ============ HERO / BIENVENIDA ============ -->
+    <header class="hero" id="inicio">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__grid"></div>
+        <div class="hero__glow hero__glow--orange"></div>
+        <div class="hero__glow hero__glow--blue"></div>
+      </div>
+
+      <div class="hero__inner">
+        <p class="eyebrow"><span class="eyebrow__bar"></span>PORTAFOLIO — MINECRAFT</p>
+        <h1 class="hero__title">
+          Hola, soy <span class="hero__title-accent">Jin</span>.
+        </h1>
+        <p class="hero__subtitle">
+          Programo plugins y armo networks de Minecraft desde hace casi un año, con jugadores
+          reales y servidores que tienen que aguantar el uso diario. Acá abajo te muestro en qué
+          trabajé y cómo te puedo ayudar con el tuyo.
+        </p>
+        <div class="hero__actions">
+          <a href="#contacto" class="btn btn--primary">Pedir un presupuesto</a>
+          <a href="#experiencia" class="btn btn--ghost">Ver experiencia</a>
+        </div>
+
+        <div class="welcome-cards">
+          <div class="welcome-card">
+            <span class="welcome-card__icon">✦</span>
+            <h3>Trabajo a medida</h3>
+            <p>Nada de plantillas: cada plugin y cada configuración se hace pensando en tu servidor.</p>
+          </div>
+          <div class="welcome-card">
+            <span class="welcome-card__icon">◈</span>
+            <h3>Te mantengo al tanto</h3>
+            <p>Todo lo coordino por Discord y te aviso cómo va el trabajo en cada etapa.</p>
+          </div>
+          <div class="welcome-card">
+            <span class="welcome-card__icon">⚙</span>
+            <h3>Experiencia real</h3>
+            <p>Casi un año metido en networks activas, resolviendo problemas con jugadores de verdad.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__scroll" aria-hidden="true">
+        <span></span>
+        <p>scroll</p>
+      </div>
+    </header>
+
+    <main>
+
+    <!-- ============ SOBRE MI ============ -->
+    <section class="section" id="sobre-mi">
+      <div class="section__inner">
+        <p class="eyebrow"><span class="eyebrow__bar"></span>SOBRE MÍ</p>
+        <h2 class="section__title">De jugador a arquitecto de servidores.</h2>
+        <div class="about__grid">
+          <p class="about__text">
+            Arranqué como cualquier jugador: probando plugins, rompiendo configuraciones y preguntándome
+            cómo funcionaba todo por dentro. De ahí pasé a meterme en networks de verdad — como dueño
+            y como configurador contratado — con jugadores reales, picos de tráfico y errores que había
+            que arreglar <em>ya</em>, no al otro día.
+          </p>
+          <p class="about__text">
+            Hoy hago dos cosas principalmente: <strong>programo plugins a medida</strong> para
+            Spigot, Paper, Bukkit y proxies como BungeeCord / Velocity, y <strong>configuro networks completas</strong>
+            — proxy, balanceo entre subservidores, permisos, bases de datos y optimización de rendimiento.
+          </p>
+          <div class="about__pillars">
+            <div class="pillar">
+              <span class="pillar__icon">⌘</span>
+              <h3>Código limpio</h3>
+              <p>Plugins organizados, comentados y fáciles de mantener a futuro.</p>
+            </div>
+            <div class="pillar">
+              <span class="pillar__icon">⚙</span>
+              <h3>Configuración a fondo</h3>
+              <p>Networks estables, sin lag y preparadas para crecer.</p>
+            </div>
+            <div class="pillar">
+              <span class="pillar__icon">◈</span>
+              <h3>Comunicación directa</h3>
+              <p>Seguimiento del trabajo en cada etapa, sin desapariciones.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICIOS ============ -->
+    <section class="section section--alt" id="servicios">
+      <div class="section__inner">
+        <p class="eyebrow"><span class="eyebrow__bar"></span>SERVICIOS</p>
+        <h2 class="section__title">En qué te puedo ayudar.</h2>
+
+        <div class="services">
+          <article class="service-card">
+            <div class="service-card__num">01</div>
+            <h3>Desarrollo de plugins</h3>
+            <p>
+              Plugins hechos desde cero según lo que necesites: minijuegos, economía, rangos,
+              custom items, mecánicas propias de tu servidor, integraciones con otros plugins.
+              No reciclo código de otros proyectos — cada plugin se escribe para el tuyo.
+            </p>
+            <ul class="service-card__list">
+              <li>Spigot / Paper / Bukkit</li>
+              <li>Sistemas custom (economía, rangos, minijuegos)</li>
+              <li>Optimización de plugins ya existentes</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__num">02</div>
+            <h3>Configuración de networks</h3>
+            <p>
+              Armado y configuración de redes completas: proxy (BungeeCord / Velocity), balanceo
+              de carga entre subservidores, permisos, bases de datos, anti-cheat, backups automáticos
+              y optimización general para que la network aguante jugadores sin caerse.
+            </p>
+            <ul class="service-card__list">
+              <li>BungeeCord / Velocity / Waterfall</li>
+              <li>Permisos, bases de datos y backups</li>
+              <li>Optimización de rendimiento y TPS</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCIA ============ -->
+    <section class="section" id="experiencia">
+      <div class="section__inner">
+        <p class="eyebrow"><span class="eyebrow__bar"></span>EXPERIENCIA</p>
+        <h2 class="section__title">Networks en las que trabajé.</h2>
+        <p class="section__lead">Cuatro networks distintas, como dueño de proyecto y como configurador contratado.</p>
+
+        <ol class="timeline">
+          <li class="timeline__item">
+            <div class="timeline__marker"></div>
+            <div class="timeline__content">
+              <span class="tag tag--net tag--owner">Dueño del proyecto</span>
+              <h3>CarribeanCraft Network</h3>
+              <p class="timeline__duration">5 meses</p>
+              <p>Fundé y lideré el proyecto: desarrollo de plugins, configuración técnica completa y todas las decisiones de la network hasta retirarme.</p>
+            </div>
+          </li>
+          <li class="timeline__item">
+            <div class="timeline__marker"></div>
+            <div class="timeline__content">
+              <span class="tag tag--net">Configurador</span>
+              <h3>CarribeanCraft Network <span class="timeline__sub">— tras retirarme como dueño</span></h3>
+              <p class="timeline__duration">1 mes y 3 días</p>
+              <p>Una vez fuera del proyecto como dueño, volví como configurador externo para dar soporte técnico puntual a la network.</p>
+            </div>
+          </li>
+          <li class="timeline__item">
+            <div class="timeline__marker"></div>
+            <div class="timeline__content">
+              <span class="tag tag--net tag--owner">Dueño del proyecto</span>
+              <h3>SpiderCraft Network</h3>
+              <p class="timeline__duration">3 meses</p>
+              <p>Dueño del proyecto: configuración de sistemas y creación de plugins a medida para las necesidades específicas de la network, hasta retirarme.</p>
+            </div>
+          </li>
+          <li class="timeline__item">
+            <div class="timeline__marker"></div>
+            <div class="timeline__content">
+              <span class="tag tag--net">Configurador</span>
+              <h3>BloodSMP Network</h3>
+              <p class="timeline__duration">1 mes</p>
+              <p>Configurador contratado para soporte técnico y ajustes de la network.</p>
+            </div>
+          </li>
+          <li class="timeline__item">
+            <div class="timeline__marker"></div>
+            <div class="timeline__content">
+              <span class="tag tag--net">Configurador</span>
+              <h3>ImaginityCraft Network</h3>
+              <p class="timeline__duration">15 días</p>
+              <p>Configurador contratado para tareas puntuales de configuración de la network.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ PRECIOS ============ -->
+    <section class="section section--alt" id="precios">
+      <div class="section__inner">
+        <p class="eyebrow"><span class="eyebrow__bar"></span>PRECIOS</p>
+        <h2 class="section__title">Tarifas claras, sin sorpresas.</h2>
+        <p class="section__lead">
+          Podés contratarme por un pedido puntual, o directamente por un período fijo de tiempo.
+        </p>
+
+        <div class="pricing">
+          <div class="price-card">
+            <h3>Trabajo a pedido</h3>
+            <p class="price-card__desc">Un pedido puntual, una sola vez: un plugin, una configuración específica, un arreglo.</p>
+            <p class="price-card__price">Precio acorde al trabajo</p>
+          </div>
+          <div class="price-card price-card--highlight">
+            <span class="price-card__badge">Más pedido</span>
+            <h3>Servicio por 15 días</h3>
+            <p class="price-card__desc">Me contratás durante 15 días. No importa cuánto trabajo haya en ese tiempo, el precio es fijo.</p>
+            <p class="price-card__price">Precio fijo<br><span>$40</span></p>
+          </div>
+          <div class="price-card">
+            <h3>Servicio por 1 mes</h3>
+            <p class="price-card__desc">Me contratás durante un mes completo. No importa cuánto trabajo haya en ese tiempo, el precio es fijo.</p>
+            <p class="price-card__price">Precio fijo<br><span>$75</span></p>
+          </div>
+        </div>
+
+        <div class="notice">
+          <div class="notice__icon">!</div>
+          <div class="notice__content">
+            <h3>IMPORTANTE — Forma de pago</h3>
+            <p>
+              Los pagos se reciben <strong>únicamente por PayPal</strong>. El trabajo a pedido se cotiza
+              según lo que necesites; los planes de <strong>15 días ($40)</strong> y <strong>1 mes ($75)</strong>
+              tienen precio fijo, sin importar cuánto trabajo haya dentro de ese período.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LEGAL ============ -->
+    <section class="section" id="legal">
+      <div class="section__inner">
+        <p class="eyebrow"><span class="eyebrow__bar"></span>LEGAL</p>
+        <h2 class="section__title">Antes de contratar, esto es lo que tenés que saber.</h2>
+        <p class="section__lead">
+          Dos documentos cortos: qué datos manejo y bajo qué condiciones trabajo.
+        </p>
+
+        <div class="legal">
+          <div class="legal-card legal-card--terms">
+            <span class="legal-card__icon">§</span>
+            <h3>Términos y condiciones</h3>
+            <p>Alcance del trabajo, formas de pago, plazos y límites de responsabilidad.</p>
+            <a href="terminos.html" class="btn btn--primary">Leer términos</a>
+          </div>
+          <div class="legal-card legal-card--privacy">
+            <span class="legal-card__icon">◈</span>
+            <h3>Política de privacidad</h3>
+            <p>Qué información pido al contactarme y por qué nunca se la paso a terceros.</p>
+            <a href="privacy.html" class="btn btn--primary">Leer política</a>
+          </div>
+        </div>
+
+        <p class="legal-note">
+          Al contratar un servicio, aceptás los términos y condiciones detallados arriba.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ CONTACTO ============ -->
+    <section class="section section--alt contact" id="contacto">
+      <div class="section__inner contact__inner">
+        <p class="eyebrow"><span class="eyebrow__bar"></span>CONTACTO</p>
+        <h2 class="section__title">¿Tenés un proyecto en mente?</h2>
+        <p class="section__lead">Contame qué necesitás — plugin, configuración de network, o ambos — y te paso un presupuesto.</p>
+
+        <div class="contact-box">
+          <span class="contact-box__icon">◈</span>
+          <h3>¿Querés saber más antes de escribirme?</h3>
+          <p>Mi Discord es mi único canal de contacto. Ahí resuelvo tus dudas, coordino el proyecto y te muestro ejemplos de trabajos anteriores si querés.</p>
+
+          <div class="discord-card">
+            <span class="discord-card__icon">◈</span>
+            <div class="discord-card__info">
+              <p class="discord-card__label">Agregame en Discord</p>
+              <p class="discord-card__user" id="discordUser">sunji.0</p>
+            </div>
+            <button class="btn btn--primary btn--lg" id="copyDiscord" type="button">Copiar usuario</button>
+          </div>
+        </div>
+        <p class="discord-card__hint">Abrí Discord, buscá "Agregar amigo" y pegá el usuario de arriba.</p>
+      </div>
+    </section>
+
+    </main>
+
+    <footer class="footer">
+      <p>© <span id="year"></span> Jin — Desarrollador de plugins & configurador de networks.</p>
+    </footer>
+
   </div>
 </div>
 
-<script src="gate.js"></script>
+<script src="script.js"></script>
 </body>
 </html>

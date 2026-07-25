@@ -1,64 +1,124 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Política de privacidad — Jin</title>
-<meta name="description" content="Política de privacidad de Jin: qué información se recopila al contactar y cómo se utiliza.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
+// ==========================================================
+// Footer year
+// ==========================================================
+const yearEl = document.getElementById('year');
+if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-<div class="mobile-bar" style="display:flex;position:sticky;">
-  <a href="minecraft.html" class="mobile-bar__brand">
-    <span class="sidebar__mark"><img src="assets/logo.png" alt="Jin"></span>
-    <span>Jin</span>
-  </a>
-</div>
+// ==========================================================
+// Sidebar: mobile drawer toggle
+// ==========================================================
+const sidebar = document.getElementById('sidebar');
+const navToggle = document.getElementById('navToggle');
+const scrim = document.getElementById('sidebarScrim');
 
-<div class="legal-page">
-  <a href="minecraft.html#legal" class="legal-page__back">← Volver al portafolio</a>
+function openSidebar() {
+  sidebar.classList.add('is-open');
+  scrim.classList.add('is-visible');
+  navToggle.classList.add('is-open');
+  navToggle.setAttribute('aria-expanded', 'true');
+}
+function closeSidebar() {
+  sidebar.classList.remove('is-open');
+  scrim.classList.remove('is-visible');
+  navToggle.classList.remove('is-open');
+  navToggle.setAttribute('aria-expanded', 'false');
+}
 
-  <p class="eyebrow"><span class="eyebrow__bar"></span>LEGAL</p>
-  <h1 class="legal-page__title">Política de privacidad</h1>
-  <p class="legal-page__updated">Última actualización: julio de 2026</p>
+if (navToggle && sidebar && scrim) {
+  navToggle.addEventListener('click', () => {
+    const isOpen = sidebar.classList.contains('is-open');
+    if (isOpen) closeSidebar(); else openSidebar();
+  });
+  scrim.addEventListener('click', closeSidebar);
 
-  <p class="legal-page__intro">
-    Esta página no tiene formularios ni te rastrea: es solo un portafolio. La única info que manejo
-    es la que vos me pasás al escribirme.
-  </p>
+  // Close the drawer after tapping any nav / brand / CTA link
+  sidebar.querySelectorAll('[data-link]').forEach((link) => {
+    link.addEventListener('click', closeSidebar);
+  });
+}
 
-  <div class="legal-page__section">
-    <h2>Qué te pido</h2>
-    <ul>
-      <li>Tu usuario de Discord.</li>
-      <li>Los detalles del proyecto que me cuentes.</li>
-      <li>Datos para coordinar el pago (por ejemplo, tu email de PayPal).</li>
-    </ul>
-  </div>
+// ==========================================================
+// Sidebar: highlight the link matching the section in view
+// ==========================================================
+const sidebarLinks = document.querySelectorAll('.sidebar__link');
+const trackedSections = Array.from(sidebarLinks)
+  .map((link) => document.querySelector(link.getAttribute('href')))
+  .filter(Boolean);
 
-  <div class="legal-page__section">
-    <h2>Para qué lo uso</h2>
-    <p>Solo para responder tu consulta, cotizar el trabajo, hacer el proyecto y cobrar. Nada de publicidad, nada de listas de correo.</p>
-  </div>
+if (sidebarLinks.length && trackedSections.length) {
+  const setActiveLink = (id) => {
+    sidebarLinks.forEach((link) => {
+      link.classList.toggle('is-active', link.getAttribute('href') === `#${id}`);
+    });
+  };
 
-  <div class="legal-page__section">
-    <h2>Con quién lo comparto</h2>
-    <p>Con nadie, salvo lo estrictamente necesario para cobrar (PayPal), que maneja esos datos bajo su propia política.</p>
-  </div>
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) setActiveLink(entry.target.id);
+      });
+    },
+    { rootMargin: '-40% 0px -55% 0px', threshold: 0 }
+  );
 
-  <div class="legal-page__section">
-    <h2>Tus datos, tus reglas</h2>
-    <p>Guardo tu info solo mientras dure el proyecto y un tiempo después por si surge alguna consulta. Podés pedirme que la borre cuando quieras, escribiéndome por Discord.</p>
-  </div>
+  trackedSections.forEach((section) => sectionObserver.observe(section));
+}
 
-  <div class="legal-page__contact">
-    <p>¿Dudas sobre esto? Escribime por Discord: <strong>sunji.0</strong></p>
-  </div>
-</div>
+// ==========================================================
+// Scroll reveal animations
+// ==========================================================
+const revealTargets = document.querySelectorAll(
+  '.section__title, .section__lead, .about__text, .pillar, .service-card, .timeline__item, .price-card, .notice, .welcome-card, .legal-card, .contact-box'
+);
 
-</body>
-</html>
+revealTargets.forEach((el) => el.classList.add('reveal'));
+
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
+);
+
+revealTargets.forEach((el) => revealObserver.observe(el));
+
+// ==========================================================
+// Contacto: copiar usuario de Discord
+// ==========================================================
+const copyDiscordBtn = document.getElementById('copyDiscord');
+if (copyDiscordBtn) {
+  copyDiscordBtn.addEventListener('click', async () => {
+    const username = document.getElementById('discordUser').textContent.trim();
+    try {
+      await navigator.clipboard.writeText(username);
+    } catch (err) {
+      // Fallback por si el navegador bloquea el acceso al portapapeles
+      const temp = document.createElement('textarea');
+      temp.value = username;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+    }
+    const originalText = copyDiscordBtn.textContent;
+    copyDiscordBtn.textContent = '¡Copiado!';
+    copyDiscordBtn.classList.add('is-copied');
+    setTimeout(() => {
+      copyDiscordBtn.textContent = originalText;
+      copyDiscordBtn.classList.remove('is-copied');
+    }, 1800);
+  });
+}
+
+// Stagger cascading elements slightly for a nicer reveal
+document.querySelectorAll('.timeline__item').forEach((item, i) => {
+  item.style.transitionDelay = `${i * 90}ms`;
+});
+document.querySelectorAll('.pillar, .service-card, .price-card, .welcome-card, .legal-card').forEach((item, i) => {
+  item.style.transitionDelay = `${(i % 3) * 90}ms`;
+});
