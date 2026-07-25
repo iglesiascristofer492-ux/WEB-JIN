@@ -15,13 +15,18 @@
   --white: #F7FAFC;
   --ink-dim: #9FB2C9;
   --red: #FF4C4C;
+  --red-light: #FF8A8A;
+  --gold: #FFCC33;
+  --gold-light: #FFE082;
+  --green: #3CE87A;
+  --green-light: #7CFFB2;
 
   --font-display: 'Space Grotesk', 'Inter', sans-serif;
   --font-body: 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  --radius: 14px;
-  --radius-sm: 8px;
+  --radius: 6px;
+  --radius-sm: 4px;
   --container: 1120px;
 }
 
@@ -102,6 +107,16 @@ code { font-family: var(--font-mono); color: var(--yellow); }
   display: inline-block;
 }
 
+/* Section accent themes — variety beyond pink, per section */
+#servicios .eyebrow { color: var(--gold); }
+#servicios .eyebrow__bar { background: var(--gold); }
+#experiencia .eyebrow { color: var(--green); }
+#experiencia .eyebrow__bar { background: var(--green); }
+#precios .eyebrow { color: var(--red-light); }
+#precios .eyebrow__bar { background: var(--red); }
+#legal .eyebrow { color: var(--green); }
+#legal .eyebrow__bar { background: var(--green); }
+
 /* Reveal-on-scroll */
 .reveal {
   opacity: 0;
@@ -123,22 +138,28 @@ code { font-family: var(--font-mono); color: var(--yellow); }
   padding: 0.85rem 1.6rem;
   border-radius: var(--radius-sm);
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.95rem;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-  border: 1.5px solid transparent;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+  border: 2px solid transparent;
 }
 .btn--primary {
-  background: linear-gradient(135deg, var(--purple), var(--orange));
+  background: linear-gradient(180deg, var(--orange-light), var(--orange));
   color: #100617;
-  box-shadow: 0 8px 24px -8px rgba(255, 61, 166, 0.55);
+  border-color: #B01B72;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.22),
+    0 6px 18px -8px rgba(255, 61, 166, 0.55);
 }
-.btn--primary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -8px rgba(255, 61, 166, 0.7); }
+.btn--primary:hover { transform: translateY(-2px); box-shadow: inset 0 2px 0 rgba(255,255,255,0.4), inset 0 -3px 0 rgba(0,0,0,0.22), 0 10px 22px -8px rgba(255, 61, 166, 0.7); }
+.btn--primary:active { transform: translateY(1px); box-shadow: inset 0 3px 0 rgba(0,0,0,0.25); }
 .btn--ghost {
-  border-color: rgba(247, 250, 252, 0.25);
+  border-color: rgba(247, 250, 252, 0.3);
   color: var(--white);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.06), inset 0 -3px 0 rgba(0, 0, 0, 0.2);
 }
-.btn--ghost:hover { border-color: var(--blue-light); color: var(--blue-light); }
+.btn--ghost:hover { border-color: var(--blue-light); color: var(--blue-light); transform: translateY(-2px); }
 .btn--lg { padding: 1rem 2rem; font-size: 1rem; }
 
 .tag {
@@ -146,18 +167,32 @@ code { font-family: var(--font-mono); color: var(--yellow); }
   align-items: center;
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  font-weight: 500;
+  font-weight: 600;
   padding: 0.3rem 0.65rem;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--line);
   color: var(--ink-dim);
 }
 .tag--java { color: var(--orange-light); border-color: rgba(255, 61, 166, 0.35); }
 .tag--spigot { color: var(--blue-light); border-color: rgba(34, 225, 255, 0.35); }
-.tag--bungee { color: var(--yellow); border-color: rgba(57, 255, 136, 0.35); }
+.tag--bungee { color: var(--gold); border-color: rgba(255, 204, 51, 0.35); }
 .tag--net { color: var(--blue-light); border-color: rgba(34, 225, 255, 0.35); margin-bottom: 0.6rem; }
-.tag--current { color: #1B1204; background: var(--yellow); border-color: var(--yellow); font-weight: 700; }
-.tag--owner { color: #1B1204; background: var(--yellow); border-color: var(--yellow); font-weight: 700; }
+.tag--current { color: #0F2914; background: var(--green); border-color: var(--green); font-weight: 700; }
+.tag--owner { color: #0F2914; background: var(--green); border-color: var(--green); font-weight: 700; }
+
+/* Chunky "inventory slot" bevel shared by cards, for a blocky game-UI feel */
+.welcome-card,
+.pillar,
+.service-card,
+.price-card,
+.legal-card,
+.discord-card,
+.contact-box,
+.gate__card {
+  box-shadow:
+    inset 0 1px 0 rgba(247, 250, 252, 0.08),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.28);
+}
 
 /* ==========================================================
    LAYOUT / SIDEBAR NAVIGATION
@@ -516,13 +551,13 @@ code { font-family: var(--font-mono); color: var(--yellow); }
   transition: border-color 0.25s ease, transform 0.25s ease;
 }
 .service-card:hover {
-  border-color: rgba(255, 61, 166, 0.4);
+  border-color: rgba(255, 204, 51, 0.4);
   transform: translateY(-4px);
 }
 .service-card__num {
   font-family: var(--font-mono);
   font-size: 0.85rem;
-  color: var(--blue-light);
+  color: var(--gold);
   margin-bottom: 0.8rem;
 }
 .service-card h3 {
@@ -621,19 +656,19 @@ code { font-family: var(--font-mono); color: var(--yellow); }
   position: relative;
 }
 .price-card--highlight {
-  border-color: var(--orange);
-  background: linear-gradient(180deg, rgba(255, 61, 166,0.08), transparent 60%);
+  border-color: var(--red);
+  background: linear-gradient(180deg, rgba(255, 76, 76, 0.1), transparent 60%);
 }
 .price-card__badge {
   position: absolute;
   top: -12px; right: 1.4rem;
-  background: var(--orange);
-  color: #21140A;
+  background: var(--red);
+  color: var(--white);
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 700;
   padding: 0.25rem 0.6rem;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
 }
 .price-card h3 { font-family: var(--font-display); font-size: 1.15rem; margin-bottom: 0.6rem; }
 .price-card__desc { color: var(--ink-dim); font-size: 0.9rem; min-height: 3.4em; }
@@ -701,21 +736,21 @@ code { font-family: var(--font-mono); color: var(--yellow); }
   background: var(--bg);
 }
 .legal-card--terms {
-  border-color: var(--orange);
-  background: linear-gradient(180deg, rgba(255, 61, 166, 0.08), transparent 60%);
+  border-color: var(--red);
+  background: linear-gradient(180deg, rgba(255, 76, 76, 0.09), transparent 60%);
 }
 .legal-card--privacy {
-  border-color: var(--yellow);
-  background: linear-gradient(180deg, rgba(57, 255, 136, 0.08), transparent 60%);
+  border-color: var(--green);
+  background: linear-gradient(180deg, rgba(60, 232, 122, 0.09), transparent 60%);
 }
 .legal-card__icon { font-size: 1.3rem; margin-bottom: 0.7rem; display: inline-block; }
-.legal-card--terms .legal-card__icon { color: var(--orange-light); }
-.legal-card--privacy .legal-card__icon { color: var(--yellow); }
+.legal-card--terms .legal-card__icon { color: var(--red-light); }
+.legal-card--privacy .legal-card__icon { color: var(--green-light); }
 .legal-card h3 { font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 0.7rem; }
 .legal-card p { color: var(--ink-dim); font-size: 0.92rem; margin-bottom: 1.4rem; }
 .legal-card .btn { font-size: 0.85rem; padding: 0.65rem 1.2rem; }
-.legal-card--terms .btn--primary { background: linear-gradient(135deg, var(--orange), var(--orange-light)); }
-.legal-card--privacy .btn--primary { background: linear-gradient(135deg, var(--yellow), #1FCB6A); color: #052013; box-shadow: 0 8px 24px -8px rgba(57, 255, 136, 0.45); }
+.legal-card--terms .btn--primary { background: linear-gradient(180deg, var(--red-light), var(--red)); color: #2B0A0A; border-color: #9A1F1F; box-shadow: inset 0 2px 0 rgba(255,255,255,0.35), inset 0 -3px 0 rgba(0,0,0,0.22); }
+.legal-card--privacy .btn--primary { background: linear-gradient(180deg, var(--green-light), var(--green)); color: #052013; border-color: #17803F; box-shadow: inset 0 2px 0 rgba(255,255,255,0.35), inset 0 -3px 0 rgba(0,0,0,0.22); }
 
 .legal-note {
   margin-top: 1.8rem;
